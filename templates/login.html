@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Customer Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #173f35;
+            --green-light: #245b4b;
+            --cream: #faf7ef;
+            --white: #ffffff;
+            --coral: #ef765f;
+            --yellow: #f4c95d;
+            --text: #263b33;
+            --muted: #78857e;
+            --border: #e8e6dc;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: var(--text);
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 950px;
+        }
+
+        /* BRAND */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .brand {
+            color: var(--green);
+            font-size: 27px;
+            font-weight: 850;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--coral);
+        }
+
+        .back-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--green);
+        }
+
+        /* LOGIN LAYOUT */
+
+        .login-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(31, 57, 45, 0.07);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        /* LEFT PANEL */
+
+        .welcome-panel {
+            background: var(--green);
+            color: white;
+            padding: 42px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            top: -140px;
+            left: -100px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -100px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            color: #e2eee6;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-panel h2 {
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-panel h2 span {
+            color: var(--yellow);
+        }
+
+        .welcome-panel p {
+            color: #d1e0d7;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DECORATIVE TICKET */
+
+        .ticket-art {
+            margin: 35px auto 0;
+            width: 180px;
+            background: #fffdf7;
+            color: var(--green);
+            padding: 23px 18px;
+            border-radius: 17px;
+            text-align: center;
+            transform: rotate(-4deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.16);
+            position: relative;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .ticket-art .ticket-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .ticket-art small {
+            display: block;
+            color: #89938b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .ticket-art h3 {
+            font-size: 38px;
+            letter-spacing: -2px;
+        }
+
+        .ticket-art .ticket-line {
+            border-top: 2px dashed #e5e7df;
+            margin: 13px 0;
+        }
+
+        .ticket-art p {
+            color: #748077;
+            font-size: 11px;
+        }
+
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+            color: #c5d8cd;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .login-panel {
+            padding: 45px 42px;
+        }
+
+        .login-heading {
+            margin-bottom: 28px;
+        }
+
+        .login-heading .eyebrow {
+            color: #b96b48;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .login-heading h1 {
+            color: var(--green);
+            font-size: 30px;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .login-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--text);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px 14px 43px;
+            border: 1px solid #dedfd6;
+            border-radius: 11px;
+            background: #fffefb;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #a5aaa3;
+        }
+
+        input:focus {
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 3px rgba(36, 91, 75, 0.1);
+            background: white;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.25s ease;
+        }
+
+        .login-button:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(23, 63, 53, 0.15);
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-top: 17px;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .error {
+            color: #a33e32;
+            background: #fff0e9;
+            border: 1px solid #f5d5c9;
+        }
+
+        .success {
+            color: #286648;
+            background: #e8f3e9;
+            border: 1px solid #d3e6d8;
+        }
+
+        /* REGISTER LINK */
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #b96b48;
+            text-decoration: none;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: #929990;
+            font-size: 11px;
+            margin-top: 24px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-2deg);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .login-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 30px 25px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 28px;
+            }
+
+            .ticket-art {
+                margin-top: 25px;
+            }
+
+            .welcome-footer {
+                margin-top: 25px;
+            }
+
+            .login-panel {
+                padding: 32px 25px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .brand {
+                font-size: 24px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+
+            .login-heading h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-wrapper">
+
+        <!-- BRAND -->
+
+        <div class="topbar">
+            <a href="/" class="brand">Queue<span>Flow</span></a>
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+
+        <section class="login-layout">
+
+            <!-- WELCOME PANEL -->
+
+            <div class="welcome-panel">
+
+                <div class="welcome-content">
+
+                    <div class="welcome-tag">
+                        ✦ WELCOME BACK
+                    </div>
+
+                    <h2>
+                        Your next visit,<br>
+                        <span>made easier.</span>
+                    </h2>
+
+                    <p>
+                        Sign in to book your token, follow your
+                        queue, and make your hospital or bank
+                        visit a little more comfortable.
+                    </p>
+
+                </div>
+
+                <div class="ticket-art">
+
+                    <div class="ticket-icon">🎟️</div>
+
+                    <small>QUEUE TICKET</small>
+
+                    <h3>A024</h3>
+
+                    <div class="ticket-line"></div>
+
+                    <p>Your turn is getting closer.</p>
+
+                </div>
+
+                <div class="welcome-footer">
+                    QueueFlow — Less waiting, better service.
+                </div>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <div class="login-panel">
+
+                <div class="login-heading">
+
+                    <div class="eyebrow">Customer Portal</div>
+
+                    <h1>Login to your account</h1>
+
+                    <p>
+                        Enter your registered email and password
+                        to continue.
+                    </p>
+
+                </div>
+
+                <form action="/login" method="POST">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon">✉️</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon">🔒</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Login to QueueFlow →
+                    </button>
+
+                </form>
+
+                {% if error %}
+                    <p class="message error">{{ error }}</p>
+                {% endif %}
+
+                {% if success %}
+                    <p class="message success">{{ success }}</p>
+                {% endif %}
+
+                <p class="register-link">
+                    Don't have an account?
+                    <a href="/register">Create one</a>
+                </p>
+
+                <div class="security-note">
+                    🔐 Your account details are protected.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Staff Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e5e8df;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green-dark);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h1 span {
+            color: var(--coral);
+        }
+
+        .brand p {
+            color: #c3d9cc;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .display-link {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .display-link:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .logout {
+            background: var(--coral);
+        }
+
+        .logout:hover {
+            background: #df654d;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 22px 40px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(125deg, #103b2d, #286b53);
+            color: white;
+            border-radius: 25px;
+            padding: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 35px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            right: 100px;
+            top: -160px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.13);
+            color: #d5f2e4;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: clamp(29px, 4vw, 40px);
+            line-height: 1.25;
+            letter-spacing: -1.2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 span {
+            color: var(--yellow);
+        }
+
+        .hero-description {
+            color: #d1e4da;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 550px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            color: #e6f4ec;
+            font-size: 12px;
+        }
+
+        .hero-note span {
+            width: 8px;
+            height: 8px;
+            background: var(--yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(245, 201, 106, 0.15);
+        }
+
+        .hero-art {
+            width: 210px;
+            min-width: 170px;
+            position: relative;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-art svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* SECTION INTRO */
+
+        .section-intro {
+            margin-bottom: 20px;
+        }
+
+        .section-intro h2 {
+            color: var(--green-dark);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .section-intro p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(31, 63, 47, 0.04);
+            transition: 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(31, 63, 47, 0.09);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            background: var(--card-bg);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .summary-card h3 {
+            color: var(--green-dark);
+            font-size: 37px;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .waiting-card {
+            --card-bg: #fff0d6;
+        }
+
+        .serving-card {
+            --card-bg: #dff3e8;
+        }
+
+        .completed-card {
+            --card-bg: #fce5df;
+        }
+
+        /* CONTENT SECTIONS */
+
+        .section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(31, 63, 47, 0.04);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .section-heading-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .section-heading h3 {
+            color: var(--green-dark);
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .queue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        /* BUTTONS */
+
+        button {
+            font-family: inherit;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .call-button {
+            padding: 14px 20px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .call-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .recall-button,
+        .skip-button,
+        .complete-button {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            margin: 3px;
+            font-size: 12px;
+        }
+
+        .recall-button {
+            background: #fff1d5;
+            color: #a66a08;
+        }
+
+        .recall-button:hover {
+            background: #f8dfaa;
+        }
+
+        .skip-button {
+            background: #ffe5df;
+            color: #c54f39;
+        }
+
+        .skip-button:hover {
+            background: #ffcfc4;
+        }
+
+        .complete-button {
+            background: #dff3e8;
+            color: #187454;
+        }
+
+        .complete-button:hover {
+            background: #c4e8d5;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        th,
+        td {
+            padding: 16px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: #f3f8f4;
+            color: #567366;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #53645a;
+        }
+
+        tbody tr:hover {
+            background: #f9fcf9;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .token-number {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 30px;
+            background: #e4f4ed;
+            color: #218568;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 35px 20px;
+            background: #fafcf9;
+            border: 1px dashed #dbe8de;
+            border-radius: 15px;
+        }
+
+        .empty-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .empty h4 {
+            color: var(--green-dark);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #91a097;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .hero {
+                padding: 30px;
+            }
+
+            .hero-art {
+                width: 175px;
+            }
+
+            .summary {
+                gap: 14px;
+            }
+
+            .summary-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 17px 20px;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+
+            .navigation {
+                width: 100%;
+            }
+
+            .navigation a {
+                flex: 1;
+                text-align: center;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 15px 30px;
+            }
+
+            .hero {
+                padding: 27px 23px;
+                border-radius: 20px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                padding: 22px;
+            }
+
+            .section {
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+
+            .queue-header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .call-button {
+                width: 100%;
+            }
+
+            .section-heading h3 {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+
+            <div>
+                <h1>Queue<span>Flow</span></h1>
+                <p>Smart Queue Management</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="/display-board" class="display-link">
+                📺 Display Board
+            </a>
+
+            <a href="/logout" class="logout">
+                Logout ↗
+            </a>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- WELCOME HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ✨ STAFF WORKSPACE
+                </div>
+
+                <h2>
+                    Welcome back,<br>
+                    <span>{{ staff_name }}</span>!
+                </h2>
+
+                <p class="hero-description">
+                    Great service starts with a smooth queue.
+                    Manage customer tokens, keep things moving,
+                    and make every visit a better experience.
+                </p>
+
+                <div class="hero-note">
+                    <span></span>
+                    Your queue workspace is ready
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+
+                <svg viewBox="0 0 260 220"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="130" cy="110" r="100"
+                            fill="#ffffff" opacity="0.08"/>
+
+                    <circle cx="205" cy="45" r="20"
+                            fill="#f5c96a"/>
+
+                    <circle cx="45" cy="165" r="13"
+                            fill="#f27b63"/>
+
+                    <rect x="45" y="50" width="170" height="125"
+                          rx="20" fill="#f8f5ed"/>
+
+                    <rect x="60" y="65" width="140" height="95"
+                          rx="13" fill="#ffffff"/>
+
+                    <rect x="75" y="82" width="110" height="14"
+                          rx="7" fill="#dceee5"/>
+
+                    <rect x="75" y="108" width="65" height="8"
+                          rx="4" fill="#e7eee8"/>
+
+                    <rect x="75" y="125" width="85" height="8"
+                          rx="4" fill="#e7eee8"/>
+
+                    <circle cx="175" cy="120" r="22"
+                            fill="#218568"/>
+
+                    <path d="M165 120 L172 127 L186 111"
+                          stroke="#ffffff"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"/>
+
+                    <rect x="90" y="175" width="80" height="10"
+                          rx="5" fill="#f5c96a"/>
+
+                    <rect x="110" y="185" width="40" height="8"
+                          rx="4" fill="#dceee5"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+
+        <div class="section-intro">
+            <h2>Your Queue Overview</h2>
+
+            <p>
+                A quick look at your customer service activity.
+            </p>
+        </div>
+
+        <div class="summary">
+
+            <div class="summary-card waiting-card">
+
+                <div class="card-top">
+                    <div class="card-icon">🕒</div>
+                    <span class="card-label">Waiting</span>
+                </div>
+
+                <h3>{{ waiting_count }}</h3>
+
+                <p class="card-description">
+                    Customers waiting for their turn
+                </p>
+
+            </div>
+
+            <div class="summary-card serving-card">
+
+                <div class="card-top">
+                    <div class="card-icon">🙋</div>
+                    <span class="card-label">In Service</span>
+                </div>
+
+                <h3>{{ serving_count }}</h3>
+
+                <p class="card-description">
+                    Customers currently being served
+                </p>
+
+            </div>
+
+            <div class="summary-card completed-card">
+
+                <div class="card-top">
+                    <div class="card-icon">✅</div>
+                    <span class="card-label">Completed</span>
+                </div>
+
+                <h3>{{ completed_count }}</h3>
+
+                <p class="card-description">
+                    Successfully completed tokens
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- WAITING QUEUE -->
+
+        <section class="section">
+
+            <div class="queue-header">
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">🎟️</div>
+
+                    <div>
+                        <h3>Waiting Queue</h3>
+
+                        <p>
+                            Call the next customer when you're ready.
+                        </p>
+                    </div>
+
+                </div>
+
+                <form action="/call-next" method="POST">
+
+                    <button type="submit" class="call-button">
+                        📣 Call Next Customer
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% if waiting_tokens %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Token Number</th>
+                                <th>Customer ID</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for token in waiting_tokens %}
+
+                                <tr>
+                                    <td class="token-number">
+                                        {{ token.token_number }}
+                                    </td>
+
+                                    <td>
+                                        {{ token.customer_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ token.service.service_name }}
+                                    </td>
+
+                                    <td>
+                                        <span class="status">
+                                            {{ token.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">🌿</div>
+
+                    <h4>You're all caught up!</h4>
+
+                    <p>
+                        There are no customers waiting right now.
+                        Enjoy a little breathing room.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- CURRENTLY SERVING -->
+
+        <section class="section">
+
+            <div class="section-heading" style="margin-bottom: 22px;">
+
+                <div class="section-heading-icon">💬</div>
+
+                <div>
+                    <h3>Currently Serving</h3>
+
+                    <p>
+                        Manage customers currently at your counter.
+                    </p>
+                </div>
+
+            </div>
+
+            {% if serving_tokens %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Token Number</th>
+                                <th>Customer ID</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for token in serving_tokens %}
+
+                                <tr>
+
+                                    <td class="token-number">
+                                        {{ token.token_number }}
+                                    </td>
+
+                                    <td>
+                                        {{ token.customer_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ token.service.service_name }}
+                                    </td>
+
+                                    <td>
+                                        <span class="status">
+                                            {{ token.status }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <form
+                                            action="/recall-token/{{ token.id }}"
+                                            method="POST"
+                                            style="display:inline;"
+                                        >
+                                            <button
+                                                type="submit"
+                                                class="recall-button"
+                                            >
+                                                🔔 Recall
+                                            </button>
+                                        </form>
+
+                                        <form
+                                            action="/skip-token/{{ token.id }}"
+                                            method="POST"
+                                            style="display:inline;"
+                                        >
+                                            <button
+                                                type="submit"
+                                                class="skip-button"
+                                            >
+                                                Skip
+                                            </button>
+                                        </form>
+
+                                        <form
+                                            action="/complete-token/{{ token.id }}"
+                                            method="POST"
+                                            style="display:inline;"
+                                        >
+                                            <button
+                                                type="submit"
+                                                class="complete-button"
+                                            >
+                                                ✓ Complete
+                                            </button>
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">☕</div>
+
+                    <h4>No customers being served</h4>
+
+                    <p>
+                        When you call a customer from the waiting queue,
+                        their details will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer>
+            Made for better customer experiences with
+            <span>QueueFlow</span> 🌱
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Select Category</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e8e9df;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        header {
+            background: var(--green-dark);
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        header h1 {
+            font-size: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: var(--yellow);
+        }
+
+        .dashboard-link {
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.25s ease;
+        }
+
+        .dashboard-link:hover {
+            background: var(--yellow);
+            color: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 45px 24px 70px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .eyebrow {
+            color: #b66b4e;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title h2 {
+            color: var(--green-dark);
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -1.5px;
+            margin-bottom: 14px;
+        }
+
+        .page-title p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: left;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(35, 61, 46, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 35px rgba(35, 61, 46, 0.1);
+        }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            right: -55px;
+            top: -55px;
+            opacity: 0.55;
+            transition: transform 0.3s ease;
+        }
+
+        .hospital-card::after {
+            background: #f9e5d8;
+        }
+
+        .bank-card::after {
+            background: #e2efda;
+        }
+
+        .category-card:hover::after {
+            transform: scale(1.2);
+        }
+
+        .category-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 23px;
+            display: grid;
+            place-items: center;
+            font-size: 39px;
+        }
+
+        .hospital-card .category-icon {
+            background: #fff0e7;
+        }
+
+        .bank-card .category-icon {
+            background: #eaf4e4;
+        }
+
+        .category-number {
+            color: #a1aaa0;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .category-card h3 {
+            font-size: 25px;
+            color: var(--green-dark);
+            margin-bottom: 13px;
+            letter-spacing: -0.5px;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 75px;
+        }
+
+        .category-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 14px 21px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hospital-button {
+            background: var(--coral);
+        }
+
+        .hospital-button:hover {
+            background: #df6b54;
+            transform: translateY(-2px);
+        }
+
+        .bank-button {
+            background: var(--green);
+        }
+
+        .bank-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .category-button span {
+            font-size: 18px;
+        }
+
+        .branch-section {
+            display: none;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .branch-section.show {
+            display: block;
+        }
+
+        .back-button {
+            background: white;
+            color: var(--green);
+            border: 1px solid var(--border);
+            padding: 12px 17px;
+            border-radius: 11px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .back-button:hover {
+            background: var(--green-light);
+            transform: translateX(-3px);
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: var(--green-dark);
+            margin-bottom: 10px;
+            font-size: 29px;
+            letter-spacing: -0.7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .branch-card {
+            background: white;
+            padding: 27px;
+            border-radius: 20px;
+            box-shadow: 0 7px 22px rgba(35, 61, 46, 0.04);
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(35, 61, 46, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .hospital-badge {
+            background: #fff0e7;
+            color: #b66b4e;
+        }
+
+        .bank-badge {
+            background: #e4f1e9;
+            color: var(--green);
+        }
+
+        .branch-card h3 {
+            color: var(--green-dark);
+            margin: 15px 0 20px;
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .branch-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+
+        .detail-icon {
+            width: 31px;
+            height: 31px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #f4f3e9;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+
+        .branch-detail p {
+            color: #65766b;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .branch-detail strong {
+            color: var(--text);
+        }
+
+        .select-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .select-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.94);
+        }
+
+        .empty {
+            background: white;
+            padding: 35px 25px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            color: #9aa49b;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .category-grid,
+            .branch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card p {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                padding: 32px 16px 50px;
+            }
+
+            .category-card {
+                padding: 27px 23px;
+            }
+
+            .category-card h3 {
+                font-size: 23px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .branch-card {
+                padding: 23px 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        <div class="brand-icon">Q</div>
+        <h1>Queue<span>Flow</span></h1>
+    </div>
+
+    <a href="/dashboard" class="dashboard-link">
+        ← Customer Dashboard
+    </a>
+
+</header>
+
+<main class="container">
+
+    <!-- STEP 1: CATEGORY SELECTION -->
+
+    <div id="category-selection">
+
+        <div class="page-title">
+
+            <p class="eyebrow">Let's get you started</p>
+
+            <h2>How Can We Help You?</h2>
+
+            <p>
+                Choose a service category and find the branch
+                that works best for you.
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            <div
+                class="category-card hospital-card"
+                onclick="showCategory('hospital')"
+            >
+
+                <div class="category-top">
+                    <div class="category-icon">🏥</div>
+                    <span class="category-number">01 / CATEGORY</span>
+                </div>
+
+                <h3>Hospital Services</h3>
+
+                <p>
+                    Medical consultations, laboratory tests,
+                    vaccinations and healthcare services.
+                    Choose a hospital branch to continue.
+                </p>
+
+                <button type="button" class="category-button hospital-button">
+                    Explore Hospitals
+                    <span>→</span>
+                </button>
+
+            </div>
+
+            <div
+                class="category-card bank-card"
+                onclick="showCategory('bank')"
+            >
+
+                <div class="category-top">
+                    <div class="category-icon">🏦</div>
+                    <span class="category-number">02 / CATEGORY</span>
+                </div>
+
+                <h3>Banking Services</h3>
+
+                <p>
+                    Cash deposits, withdrawals, account opening,
+                    cheque services and customer support.
+                    Find your preferred bank branch.
+                </p>
+
+                <button type="button" class="category-button bank-button">
+                    Explore Banks
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STEP 2: HOSPITAL BRANCHES -->
+
+    <div id="hospital-section" class="branch-section">
+
+        <button
+            type="button"
+            class="back-button"
+            onclick="showCategories()"
+        >
+            ← Back to Categories
+        </button>
+
+        <div class="section-heading">
+
+            <p class="eyebrow">Choose your location</p>
+
+            <h2>🏥 Hospital Branches</h2>
+
+            <p>
+                Select a hospital branch to view its available medical services.
+            </p>
+
+        </div>
+
+        <div class="branch-grid">
+
+            {% set hospital_found = namespace(value=false) %}
+
+            {% for branch in branches %}
+
+                {% if branch.branch_type != "Bank" %}
+
+                    {% set hospital_found.value = true %}
+
+                    <div class="branch-card">
+
+                        <span class="badge hospital-badge">
+                            HOSPITAL
+                        </span>
+
+                        <h3>{{ branch.branch_name }}</h3>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">📍</div>
+                            <p>
+                                <strong>Address</strong><br>
+                                {{ branch.address }}
+                            </p>
+                        </div>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">🏙️</div>
+                            <p>
+                                <strong>City</strong><br>
+                                {{ branch.city }}
+                            </p>
+                        </div>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">☎️</div>
+                            <p>
+                                <strong>Phone</strong><br>
+                                {{ branch.phone or "Not available" }}
+                            </p>
+                        </div>
+
+                        <form action="/select-service" method="POST">
+
+                            <input
+                                type="hidden"
+                                name="branch_id"
+                                value="{{ branch.id }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="select-button hospital-button"
+                            >
+                                Select Hospital Branch →
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if not hospital_found.value %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">🏥</div>
+
+                    No active hospital branches are available.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- STEP 3: BANK BRANCHES -->
+
+    <div id="bank-section" class="branch-section">
+
+        <button
+            type="button"
+            class="back-button"
+            onclick="showCategories()"
+        >
+            ← Back to Categories
+        </button>
+
+        <div class="section-heading">
+
+            <p class="eyebrow">Choose your location</p>
+
+            <h2>🏦 Bank Branches</h2>
+
+            <p>
+                Select a bank branch to view its available banking services.
+            </p>
+
+        </div>
+
+        <div class="branch-grid">
+
+            {% set bank_found = namespace(value=false) %}
+
+            {% for branch in branches %}
+
+                {% if branch.branch_type == "Bank" %}
+
+                    {% set bank_found.value = true %}
+
+                    <div class="branch-card">
+
+                        <span class="badge bank-badge">
+                            BANK
+                        </span>
+
+                        <h3>{{ branch.branch_name }}</h3>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">📍</div>
+                            <p>
+                                <strong>Address</strong><br>
+                                {{ branch.address }}
+                            </p>
+                        </div>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">🏙️</div>
+                            <p>
+                                <strong>City</strong><br>
+                                {{ branch.city }}
+                            </p>
+                        </div>
+
+                        <div class="branch-detail">
+                            <div class="detail-icon">☎️</div>
+                            <p>
+                                <strong>Phone</strong><br>
+                                {{ branch.phone or "Not available" }}
+                            </p>
+                        </div>
+
+                        <form action="/select-service" method="POST">
+
+                            <input
+                                type="hidden"
+                                name="branch_id"
+                                value="{{ branch.id }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="select-button bank-button"
+                            >
+                                Select Bank Branch →
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if not bank_found.value %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">🏦</div>
+
+                    No active bank branches are available.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    QueueFlow · Smart Hospital & Banking Queue Management
+</footer>
+
+<script>
+
+    function showCategory(category) {
+
+        document.getElementById("category-selection").hidden = true;
+
+        document.getElementById("hospital-section").classList.remove("show");
+        document.getElementById("bank-section").classList.remove("show");
+
+        if (category === "hospital") {
+
+            document.getElementById("hospital-section").classList.add("show");
+
+        } else if (category === "bank") {
+
+            document.getElementById("bank-section").classList.add("show");
+
+        }
+
+    }
+
+    function showCategories() {
+
+        document.getElementById("hospital-section").classList.remove("show");
+        document.getElementById("bank-section").classList.remove("show");
+
+        document.getElementById("category-selection").hidden = false;
+
+    }
+
+</script>
+
+</body>
+</html>

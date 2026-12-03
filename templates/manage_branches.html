@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Choose a Branch</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e5e8df;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 28px 20px 50px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 14px;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand-name {
+            color: var(--green-dark);
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-name span {
+            color: var(--coral);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--green);
+            background: white;
+            border: 1px solid var(--border);
+            padding: 11px 16px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 750;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--green);
+            color: white;
+            border-radius: 25px;
+            padding: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            right: -70px;
+            top: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+        }
+
+        .hero-label {
+            color: var(--yellow);
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #d6e6dc;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .hero-art {
+            position: relative;
+            z-index: 1;
+            width: 115px;
+            height: 115px;
+            flex-shrink: 0;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 30px;
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+            transform: rotate(5deg);
+        }
+
+        /* CATEGORY */
+
+        .section-title {
+            color: var(--green-dark);
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .category-card {
+            border: 2px solid transparent;
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.25s ease;
+            box-shadow: 0 5px 20px rgba(25, 61, 44, 0.04);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(25, 61, 44, 0.08);
+        }
+
+        .category-card.selected {
+            border-color: var(--green);
+            background: #f0f6ef;
+        }
+
+        .category-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            font-size: 29px;
+            flex-shrink: 0;
+        }
+
+        .hospital-icon {
+            background: #fce2d9;
+        }
+
+        .bank-icon {
+            background: #dcece0;
+        }
+
+        .category-card h3 {
+            color: var(--green-dark);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .category-arrow {
+            margin-left: auto;
+            color: var(--green);
+            font-size: 22px;
+        }
+
+        /* BRANCHES */
+
+        .branch-section {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .branch-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .branch-count {
+            background: #f8edcf;
+            color: #8a6721;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .branch-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 23px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 7px 24px rgba(25, 61, 44, 0.04);
+            transition: 0.25s ease;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(25, 61, 44, 0.09);
+            border-color: #c9d9ce;
+        }
+
+        .branch-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .branch-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            background: var(--green-light);
+        }
+
+        .branch-type {
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: 0.5px;
+            padding: 7px 10px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .hospital-badge {
+            background: #fce2d9;
+            color: #a94f39;
+        }
+
+        .bank-badge {
+            background: #dcece0;
+            color: #286648;
+        }
+
+        .branch-card h3 {
+            color: var(--green-dark);
+            font-size: 18px;
+            line-height: 1.4;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .branch-info {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .branch-info span {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .branch-spacer {
+            flex: 1;
+            min-height: 18px;
+        }
+
+        .select-button {
+            width: 100%;
+            display: block;
+            border: none;
+            border-radius: 11px;
+            background: var(--green);
+            color: white;
+            padding: 14px;
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.25s ease;
+        }
+
+        .select-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(23, 77, 59, 0.16);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd8ce;
+            border-radius: 18px;
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.8;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--green-dark);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #929d94;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .branch-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-art {
+                width: 90px;
+                height: 90px;
+                font-size: 43px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 13px 35px;
+            }
+
+            .hero {
+                padding: 27px 23px;
+                border-radius: 20px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .category-card {
+                padding: 18px;
+            }
+
+            .branch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .branch-card {
+                padding: 21px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">Q</div>
+                <div class="brand-name">Queue<span>Flow</span></div>
+            </div>
+
+            <a href="/dashboard" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    Smart Queue Booking
+                </div>
+
+                <h1>Where would you<br>like to visit today?</h1>
+
+                <p>
+                    Choose a service category and select your preferred
+                    branch. Book your token in just a few steps and
+                    make your visit more convenient.
+                </p>
+
+            </div>
+
+            <div class="hero-art">📍</div>
+
+        </section>
+
+        <!-- CATEGORY SELECTION -->
+
+        <section>
+
+            <h2 class="section-title">
+                Choose a Category
+            </h2>
+
+            <p class="section-description">
+                Select the type of service you need.
+            </p>
+
+            <div class="category-grid">
+
+                <button
+                    type="button"
+                    class="category-card selected"
+                    id="hospitalCategory"
+                    onclick="showCategory('Hospital')"
+                >
+
+                    <div class="category-icon hospital-icon">
+                        🏥
+                    </div>
+
+                    <div>
+                        <h3>Hospitals</h3>
+                        <p>Appointments and healthcare services</p>
+                    </div>
+
+                    <span class="category-arrow">→</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="category-card"
+                    id="bankCategory"
+                    onclick="showCategory('Bank')"
+                >
+
+                    <div class="category-icon bank-icon">
+                        🏦
+                    </div>
+
+                    <div>
+                        <h3>Banks</h3>
+                        <p>Banking and customer service</p>
+                    </div>
+
+                    <span class="category-arrow">→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- BRANCH LIST -->
+
+        <section class="branch-section">
+
+            <div class="branch-heading">
+
+                <div>
+                    <h2 class="section-title" id="branchTitle">
+                        Hospital Branches
+                    </h2>
+
+                    <p class="section-description" style="margin-bottom: 0;">
+                        Choose a branch to continue booking your token.
+                    </p>
+                </div>
+
+                <span class="branch-count" id="branchCount">
+                    Available Locations
+                </span>
+
+            </div>
+
+            <div class="branch-grid" id="branchGrid">
+
+                {% for branch in branches %}
+
+                <article
+                    class="branch-card"
+                    data-branch-type="{{ branch.branch_type }}"
+                >
+
+                    <div class="branch-top">
+
+                        <div class="branch-icon">
+                            {% if branch.branch_type == "Bank" %}
+                                🏦
+                            {% else %}
+                                🏥
+                            {% endif %}
+                        </div>
+
+                        {% if branch.branch_type == "Bank" %}
+
+                            <span class="branch-type bank-badge">
+                                BANK
+                            </span>
+
+                        {% else %}
+
+                            <span class="branch-type hospital-badge">
+                                HOSPITAL
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h3>{{ branch.branch_name }}</h3>
+
+                    <p class="branch-info">
+                        <span>📍 Address:</span>
+                        {{ branch.address }}
+                    </p>
+
+                    <p class="branch-info">
+                        <span>City:</span>
+                        {{ branch.city }}
+                    </p>
+
+                    {% if branch.phone %}
+                    <p class="branch-info">
+                        <span>☎ Phone:</span>
+                        {{ branch.phone }}
+                    </p>
+                    {% endif %}
+
+                    <div class="branch-spacer"></div>
+
+                    <form action="/select-service" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="branch_id"
+                            value="{{ branch.id }}"
+                        >
+
+                        <button type="submit" class="select-button">
+                            Select This Branch →
+                        </button>
+
+                    </form>
+
+                </article>
+
+                {% endfor %}
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <strong>No branches in this category yet</strong>
+                    Please choose another category or check back later.
+                </div>
+
+            </div>
+
+        </section>
+
+        <p class="footer-note">
+            QueueFlow helps you spend less time waiting and more time doing what matters.
+        </p>
+
+    </main>
+
+    <script>
+        function showCategory(category) {
+            const cards = document.querySelectorAll(".branch-card");
+            const hospitalButton = document.getElementById("hospitalCategory");
+            const bankButton = document.getElementById("bankCategory");
+            const branchTitle = document.getElementById("branchTitle");
+            const branchCount = document.getElementById("branchCount");
+            const emptyState = document.getElementById("emptyState");
+
+            let visibleCount = 0;
+
+            cards.forEach(function(card) {
+                if (card.dataset.branchType === category) {
+                    card.style.display = "flex";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            hospitalButton.classList.toggle(
+                "selected",
+                category === "Hospital"
+            );
+
+            bankButton.classList.toggle(
+                "selected",
+                category === "Bank"
+            );
+
+            if (category === "Hospital") {
+                branchTitle.textContent = "Hospital Branches";
+            } else {
+                branchTitle.textContent = "Bank Branches";
+            }
+
+            branchCount.textContent = visibleCount + " Location" +
+                (visibleCount === 1 ? "" : "s");
+
+            emptyState.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        // Show hospital branches when the page first loads.
+        document.addEventListener("DOMContentLoaded", function() {
+            showCategory("Hospital");
+        });
+    </script>
+
+</body>
+</html>

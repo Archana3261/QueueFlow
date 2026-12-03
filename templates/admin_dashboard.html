@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Admin Dashboard</title>
+
+    <style>
+        /* =========================
+           GLOBAL STYLES
+        ========================= */
+
+        :root {
+            --dark: #172b25;
+            --dark-light: #24443a;
+            --green: #16876a;
+            --green-light: #e0f4ec;
+            --coral: #f27b61;
+            --cream: #f8f7f2;
+            --white: #ffffff;
+            --text: #263a33;
+            --muted: #7b8b83;
+            --border: #e7ece8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: var(--dark);
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 25px rgba(23, 43, 37, 0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #21a982, #126b54);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 5px 15px rgba(22, 135, 106, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #72d7b5;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .admin-label {
+            color: #c4d8ce;
+            font-size: 14px;
+        }
+
+        .logout {
+            background: var(--coral);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .logout:hover {
+            background: #e7664c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(242, 123, 97, 0.25);
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        /* =========================
+           WELCOME SECTION
+        ========================= */
+
+        .welcome {
+            background: linear-gradient(
+                120deg,
+                #17392e,
+                #245d49,
+                #16876a
+            );
+            color: white;
+            padding: 38px;
+            border-radius: 22px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 45px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            right: -70px;
+            top: -110px;
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            right: 180px;
+            bottom: -100px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.13);
+            color: #baf3dc;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .welcome p {
+            color: #d1e8dd;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 550px;
+        }
+
+        /* =========================
+           SECTION HEADINGS
+        ========================= */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            color: var(--dark);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .section-label {
+            background: var(--green-light);
+            color: var(--green);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           STATISTICS CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(30, 60, 45, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+            animation: fadeUp 0.65s ease both;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .stat-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(30, 60, 45, 0.1);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            right: -25px;
+            top: -25px;
+            opacity: 0.45;
+        }
+
+        .stat-card.customers::after {
+            background: #d9f4e8;
+        }
+
+        .stat-card.staff::after {
+            background: #dceaff;
+        }
+
+        .stat-card.branches::after {
+            background: #fff0d8;
+        }
+
+        .stat-card.services::after {
+            background: #fce1e8;
+        }
+
+        .stat-card.counters::after {
+            background: #e9e0ff;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .customers .stat-icon {
+            background: #e0f4ec;
+        }
+
+        .staff .stat-icon {
+            background: #e5efff;
+        }
+
+        .branches .stat-icon {
+            background: #fff1dc;
+        }
+
+        .services .stat-icon {
+            background: #ffe7ed;
+        }
+
+        .counters .stat-icon {
+            background: #eee7ff;
+        }
+
+        .stat-number {
+            color: var(--dark);
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card h3 {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-line {
+            height: 4px;
+            width: 35px;
+            border-radius: 10px;
+            margin-top: 17px;
+        }
+
+        .customers .stat-line {
+            background: #24a77b;
+        }
+
+        .staff .stat-line {
+            background: #4b83e6;
+        }
+
+        .branches .stat-line {
+            background: #e6a33c;
+        }
+
+        .services .stat-line {
+            background: #e76b8a;
+        }
+
+        .counters .stat-line {
+            background: #8b69df;
+        }
+
+        /* =========================
+           MANAGEMENT SECTION
+        ========================= */
+
+        .management {
+            margin-bottom: 40px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .management-card {
+            background: white;
+            padding: 27px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(30, 60, 45, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .management-card:nth-child(1) {
+            animation-delay: 0.15s;
+        }
+
+        .management-card:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+
+        .management-card:nth-child(3) {
+            animation-delay: 0.35s;
+        }
+
+        .management-card:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        .management-card:nth-child(5) {
+            animation-delay: 0.55s;
+        }
+
+        .management-card:nth-child(6) {
+            animation-delay: 0.65s;
+        }
+
+        .management-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(30, 60, 45, 0.1);
+        }
+
+        .management-card::before {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: var(--card-color, var(--green));
+            transition: width 0.3s ease;
+        }
+
+        .management-card:hover::before {
+            width: 8px;
+        }
+
+        .management-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: var(--card-bg, var(--green-light));
+            font-size: 25px;
+            margin-bottom: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .management-card:hover .management-icon {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .management-card h3 {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .management-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 72px;
+            margin-bottom: 22px;
+        }
+
+        .management-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-color, var(--green));
+            color: white;
+            padding: 12px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.3s ease,
+                        transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .management-card a:hover {
+            transform: translateX(4px);
+            box-shadow: 0 7px 15px rgba(30, 60, 45, 0.15);
+        }
+
+        .management-card a span {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .management-card a:hover span {
+            transform: translateX(4px);
+        }
+
+        /* CARD COLOR THEMES */
+
+        .staff-card {
+            --card-color: #21866b;
+            --card-bg: #e0f4ec;
+        }
+
+        .branch-card {
+            --card-color: #d99a35;
+            --card-bg: #fff1dc;
+        }
+
+        .service-card {
+            --card-color: #477fe0;
+            --card-bg: #e5efff;
+        }
+
+        .counter-card {
+            --card-color: #8b69df;
+            --card-bg: #eee7ff;
+        }
+
+        .customer-card {
+            --card-color: #e16d88;
+            --card-bg: #ffe7ed;
+        }
+
+        .analytics-card {
+            --card-color: #16876a;
+            --card-bg: #e0f4ec;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #8b9991;
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 35px;
+        }
+
+        footer span {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .management-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .welcome {
+                padding: 28px 23px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 13px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 29px;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .management-card p {
+                min-height: auto;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                align-items: flex-start;
+            }
+
+            .navbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* Reduce animations for users who prefer less motion */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">⌁</div>
+
+            <h2>Queue<span>Flow</span></h2>
+        </div>
+
+        <div class="navbar-right">
+            <span class="admin-label">Administrator</span>
+
+            <a href="/logout" class="logout">Logout ↗</a>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome">
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">
+                    Admin Control Center
+                </span>
+
+                <h1>Welcome, {{ admin_name }}!</h1>
+
+                <p>
+                    Manage your QueueFlow system from one place.
+                    Monitor customers, staff, branches, services,
+                    and queue operations with ease.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>System Overview</h2>
+                <p>A quick look at your QueueFlow platform.</p>
+            </div>
+
+            <span class="section-label">Live Overview</span>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card customers">
+
+                <div class="stat-top">
+                    <div class="stat-icon">👥</div>
+                </div>
+
+                <div class="stat-number">{{ total_customers }}</div>
+
+                <h3>Total Customers</h3>
+
+                <div class="stat-line"></div>
+
+            </div>
+
+            <div class="stat-card staff">
+
+                <div class="stat-top">
+                    <div class="stat-icon">🧑‍💼</div>
+                </div>
+
+                <div class="stat-number">{{ total_staff }}</div>
+
+                <h3>Total Staff</h3>
+
+                <div class="stat-line"></div>
+
+            </div>
+
+            <div class="stat-card branches">
+
+                <div class="stat-top">
+                    <div class="stat-icon">🏢</div>
+                </div>
+
+                <div class="stat-number">{{ total_branches }}</div>
+
+                <h3>Total Branches</h3>
+
+                <div class="stat-line"></div>
+
+            </div>
+
+            <div class="stat-card services">
+
+                <div class="stat-top">
+                    <div class="stat-icon">🛠️</div>
+                </div>
+
+                <div class="stat-number">{{ total_services }}</div>
+
+                <h3>Total Services</h3>
+
+                <div class="stat-line"></div>
+
+            </div>
+
+            <div class="stat-card counters">
+
+                <div class="stat-top">
+                    <div class="stat-icon">🎫</div>
+                </div>
+
+                <div class="stat-number">{{ total_counters }}</div>
+
+                <h3>Total Counters</h3>
+
+                <div class="stat-line"></div>
+
+            </div>
+
+        </div>
+
+        <!-- MANAGEMENT SECTION -->
+
+        <div class="management">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Management Center</h2>
+                    <p>Manage every part of your queue system.</p>
+                </div>
+
+            </div>
+
+            <div class="management-grid">
+
+                <!-- STAFF MANAGEMENT -->
+
+                <div class="management-card staff-card">
+
+                    <div class="management-icon">🧑‍💼</div>
+
+                    <h3>Staff Management</h3>
+
+                    <p>
+                        Add new staff members and manage existing
+                        staff accounts and assignments.
+                    </p>
+
+                    <a href="/manage-staff">
+                        Manage Staff <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- BRANCH MANAGEMENT -->
+
+                <div class="management-card branch-card">
+
+                    <div class="management-icon">🏢</div>
+
+                    <h3>Branch Management</h3>
+
+                    <p>
+                        Create and manage hospital and bank branches
+                        and their details.
+                    </p>
+
+                    <a href="/manage-branches">
+                        Manage Branches <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- SERVICE MANAGEMENT -->
+
+                <div class="management-card service-card">
+
+                    <div class="management-icon">🛠️</div>
+
+                    <h3>Service Management</h3>
+
+                    <p>
+                        Add and manage services available in each
+                        branch for your customers.
+                    </p>
+
+                    <a href="/manage-services">
+                        Manage Services <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- COUNTER MANAGEMENT -->
+
+                <div class="management-card counter-card">
+
+                    <div class="management-icon">🎫</div>
+
+                    <h3>Counter Management</h3>
+
+                    <p>
+                        View and manage counters available in your
+                        branches and service locations.
+                    </p>
+
+                    <a href="/manage-counters">
+                        Manage Counters <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- CUSTOMER MANAGEMENT -->
+
+                <div class="management-card customer-card">
+
+                    <div class="management-icon">👥</div>
+
+                    <h3>Customer Management</h3>
+
+                    <p>
+                        View registered customers, search by name
+                        or email, and manage account status.
+                    </p>
+
+                    <a href="/manage-customers">
+                        Manage Customers <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- ANALYTICS -->
+
+                <div class="management-card analytics-card">
+
+                    <div class="management-icon">📊</div>
+
+                    <h3>Queue Analytics</h3>
+
+                    <p>
+                        Monitor queue statistics and compare
+                        waiting, serving, completed, and skipped tokens.
+                    </p>
+
+                    <a href="/analytics">
+                        View Analytics <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p><span>QueueFlow</span> · Digital Queue Management System</p>
+    </footer>
+
+</body>
+
+</html>

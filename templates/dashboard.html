@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="refresh" content="10">
+
+    <title>QueueFlow - Customer Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #18352b;
+            --green: #218568;
+            --green-light: #e4f4ed;
+            --cream: #f8f7f1;
+            --coral: #f27b61;
+            --yellow: #f4c45e;
+            --text: #263b32;
+            --muted: #7b8a82;
+            --white: #ffffff;
+            --border: #e8eee9;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 20px rgba(24, 53, 43, 0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 5px 15px rgba(33, 133, 104, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            color: #b9d2c7;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            color: #eaf4ee;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.09);
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.3s ease;
+        }
+
+        .navigation a:hover {
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .navigation .logout {
+            background: var(--coral);
+            color: white;
+        }
+
+        .navigation .logout:hover {
+            background: #df654d;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px 40px;
+        }
+
+        /* HERO SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #18352b, #286b53);
+            color: white;
+            padding: 38px 42px;
+            border-radius: 25px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(24, 53, 43, 0.12);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            right: 120px;
+            top: -170px;
+        }
+
+        .welcome-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.13);
+            color: #d5f2e4;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome h2 {
+            color: white;
+            font-size: clamp(28px, 4vw, 39px);
+            line-height: 1.25;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .welcome h2 span {
+            color: var(--yellow);
+        }
+
+        .welcome-description {
+            color: #d1e4da;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .welcome-note {
+            margin-top: 23px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e6f4ec;
+            font-size: 13px;
+        }
+
+        .welcome-note span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--yellow);
+            box-shadow: 0 0 0 5px rgba(244, 196, 94, 0.15);
+        }
+
+        .welcome-art {
+            width: 235px;
+            min-width: 190px;
+            position: relative;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .welcome-art svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* SECTION INTRO */
+
+        .section-intro {
+            margin: 30px 0 20px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .section-intro h2 {
+            color: var(--dark);
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .section-intro p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* NOTIFICATIONS */
+
+        .notifications {
+            background: white;
+            padding: 28px;
+            margin-bottom: 35px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(31, 63, 47, 0.04);
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .notification-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .notification-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 15px;
+            background: #fff0d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .notification-heading h2 {
+            color: var(--dark);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .notification-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .notification-item {
+            padding: 17px 20px;
+            margin-bottom: 13px;
+            border-radius: 14px;
+            border-left: 5px solid;
+            transition: 0.25s ease;
+        }
+
+        .notification-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .notification-item:hover {
+            transform: translateX(5px);
+        }
+
+        .notification-item strong {
+            color: var(--dark);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .notification-item p {
+            margin-top: 9px;
+            color: #64756b;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .notification-item.WAITING {
+            background: #fff5dc;
+            border-color: #e5ad35;
+        }
+
+        .notification-item.SERVING {
+            background: #e4f4ed;
+            border-color: #218568;
+        }
+
+        .notification-item.COMPLETED {
+            background: #e9f5e7;
+            border-color: #5caa63;
+        }
+
+        .notification-item.SKIPPED {
+            background: #ffe9e3;
+            border-color: #e16b54;
+        }
+
+        .notification-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        /* EMPTY NOTIFICATION */
+
+        .empty-notification {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fafcf9;
+            border: 1px dashed #dbe8de;
+            border-radius: 15px;
+        }
+
+        .empty-notification .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-notification h3 {
+            color: var(--dark);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-notification p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* QUICK ACTIONS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 21px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(31, 63, 47, 0.04);
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(31, 63, 47, 0.1);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            right: -35px;
+            bottom: -45px;
+            background: var(--card-bg);
+            opacity: 0.7;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 17px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+            min-height: 50px;
+        }
+
+        .card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background: var(--green);
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card a:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .book-card {
+            --card-bg: #fff0d6;
+        }
+
+        .tokens-card {
+            --card-bg: #dff3e8;
+        }
+
+        .track-card {
+            --card-bg: #fce5df;
+        }
+
+        .board-card {
+            --card-bg: #e9e5fa;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 20px 10px 5px;
+            color: #91a097;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer span {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            header {
+                align-items: flex-start;
+            }
+
+            .navigation {
+                width: 100%;
+            }
+
+            .navigation a {
+                flex: 1;
+                text-align: center;
+            }
+
+            .welcome-art {
+                width: 190px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 17px 20px;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+
+            .navigation {
+                gap: 7px;
+            }
+
+            .navigation a {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 15px 30px;
+            }
+
+            .welcome {
+                padding: 27px 23px;
+                border-radius: 20px;
+            }
+
+            .welcome-art {
+                display: none;
+            }
+
+            .welcome h2 {
+                font-size: 28px;
+            }
+
+            .welcome-description {
+                font-size: 14px;
+            }
+
+            .notifications {
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+
+            .notification-item {
+                padding: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .card p {
+                min-height: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="brand-icon">⏱</div>
+
+            <div>
+                <h1>QueueFlow</h1>
+                <p>Smart Queue Management</p>
+            </div>
+
+        </div>
+
+        <nav class="navigation">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/book-token">Book Token</a>
+
+            <a href="/my-tokens">My Tokens</a>
+
+            <a href="/display-board">Display Board</a>
+
+            <a href="/logout" class="logout">Logout ↗</a>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    ✨ YOUR CUSTOMER SPACE
+                </div>
+
+                <h2>
+                    Hello, <span>{{ customer_name }}</span>!
+                </h2>
+
+                <p class="welcome-description">
+                    Your time matters. Book your token, track your place
+                    in the queue, and enjoy a smoother service experience
+                    without standing in long lines.
+                </p>
+
+                <div class="welcome-note">
+                    <span></span>
+                    Your next visit, made easier with QueueFlow
+                </div>
+
+            </div>
+
+            <!-- BUILT-IN ILLUSTRATION -->
+
+            <div class="welcome-art">
+
+                <svg viewBox="0 0 260 220"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="130" cy="110" r="100"
+                            fill="#ffffff" opacity="0.08"/>
+
+                    <circle cx="205" cy="45" r="20"
+                            fill="#f4c45e" opacity="0.9"/>
+
+                    <circle cx="45" cy="165" r="13"
+                            fill="#f27b61" opacity="0.9"/>
+
+                    <rect x="45" y="50" width="170" height="125"
+                          rx="20" fill="#f8f7f1"/>
+
+                    <rect x="60" y="65" width="140" height="95"
+                          rx="13" fill="#ffffff"/>
+
+                    <rect x="75" y="82" width="110" height="14"
+                          rx="7" fill="#dceee5"/>
+
+                    <rect x="75" y="108" width="65" height="8"
+                          rx="4" fill="#e7eee8"/>
+
+                    <rect x="75" y="125" width="85" height="8"
+                          rx="4" fill="#e7eee8"/>
+
+                    <circle cx="175" cy="120" r="22"
+                            fill="#218568"/>
+
+                    <path d="M165 120 L172 127 L186 111"
+                          stroke="#ffffff"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"/>
+
+                    <rect x="90" y="175" width="80" height="10"
+                          rx="5" fill="#f4c45e"/>
+
+                    <rect x="110" y="185" width="40" height="8"
+                          rx="4" fill="#dceee5"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATION INTRO -->
+
+        <div class="section-intro">
+
+            <h2>Your Queue Updates</h2>
+
+            <p>
+                Stay informed about your tokens and service progress.
+            </p>
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+
+        <section class="notifications">
+
+            <div class="notification-heading">
+
+                <div class="notification-icon">
+                    🔔
+                </div>
+
+                <div>
+                    <h2>Notifications</h2>
+
+                    <p>
+                        Important updates about your queue activity.
+                    </p>
+                </div>
+
+            </div>
+
+            {% if notifications %}
+
+                {% for notification in notifications %}
+
+                    <div class="notification-item {{ notification.status }}">
+
+                        <strong>
+                            Token {{ notification.token_number }}
+
+                            <span class="notification-status">
+                                {{ notification.status }}
+                            </span>
+                        </strong>
+
+                        <p>{{ notification.message }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-notification">
+
+                    <div class="empty-icon">🔔</div>
+
+                    <h3>No notifications yet</h3>
+
+                    <p>
+                        Book a token to receive updates about your queue.
+                        We'll keep you informed as your turn gets closer.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- QUICK ACTIONS INTRO -->
+
+        <div class="section-intro">
+
+            <h2>What would you like to do?</h2>
+
+            <p>
+                Everything you need to manage your visit in one place.
+            </p>
+
+        </div>
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="cards">
+
+            <div class="card book-card">
+
+                <div class="card-icon">🎟️</div>
+
+                <h3>Book a Token</h3>
+
+                <p>
+                    Reserve your place in the queue for your preferred
+                    service and save time during your visit.
+                </p>
+
+                <a href="/book-token">
+                    Book Now <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="card tokens-card">
+
+                <div class="card-icon">📋</div>
+
+                <h3>My Tokens</h3>
+
+                <p>
+                    View your booked tokens, check their status,
+                    and keep track of your service history.
+                </p>
+
+                <a href="/my-tokens">
+                    View Tokens <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="card track-card">
+
+                <div class="card-icon">⏳</div>
+
+                <h3>Track Queue</h3>
+
+                <p>
+                    Follow your queue position and see how your
+                    token is progressing toward your turn.
+                </p>
+
+                <a href="/my-tokens">
+                    Track Now <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="card board-card">
+
+                <div class="card-icon">📺</div>
+
+                <h3>Display Board</h3>
+
+                <p>
+                    Check which tokens are being served and view
+                    the latest queue information.
+                </p>
+
+                <a href="/display-board">
+                    View Board <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+            Your time matters. Thank you for choosing
+            <span>QueueFlow</span> 🌱
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

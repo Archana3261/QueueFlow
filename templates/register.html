@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e5e8df;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 18px;
+            color: var(--text);
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(30, 65, 47, 0.10);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        /* LEFT WELCOME PANEL */
+
+        .welcome-panel {
+            background: var(--green);
+            color: white;
+            padding: 48px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            min-height: 620px;
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: rgba(245, 201, 106, 0.10);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h2 span {
+            color: var(--coral);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            margin: 45px 0;
+        }
+
+        .welcome-label {
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .welcome-content h1 {
+            font-size: clamp(32px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 span {
+            color: var(--yellow);
+        }
+
+        .welcome-content p {
+            color: #d4e3d9;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 340px;
+        }
+
+        /* TICKET ILLUSTRATION */
+
+        .ticket-art {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .ticket {
+            width: 230px;
+            background: #fffaf0;
+            color: var(--green-dark);
+            padding: 22px;
+            border-radius: 18px;
+            transform: rotate(-5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .ticket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .ticket-top span {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .ticket-top small {
+            background: var(--yellow);
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .ticket-number {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .ticket-line {
+            border-top: 1px dashed #c9d0c4;
+            padding-top: 12px;
+            color: #78877e;
+            font-size: 11px;
+        }
+
+        .ticket-line strong {
+            color: var(--green);
+        }
+
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+            color: #b8d0c1;
+            font-size: 12px;
+        }
+
+        /* RIGHT FORM PANEL */
+
+        .form-panel {
+            padding: 48px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .eyebrow {
+            color: #b66b4e;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-heading h2 {
+            color: var(--green-dark);
+            font-size: 30px;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px 14px 44px;
+            background: #fbfbf7;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.25s ease;
+        }
+
+        input::placeholder {
+            color: #a0aaa1;
+        }
+
+        input:focus {
+            background: white;
+            border-color: #6c9a7d;
+            box-shadow: 0 0 0 4px rgba(108, 154, 125, 0.12);
+        }
+
+        /* PASSWORD NOTE */
+
+        .password-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* REGISTER BUTTON */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(23, 77, 59, 0.18);
+        }
+
+        /* LOGIN LINK */
+
+        .login-link {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .login-link a {
+            color: var(--coral);
+            font-weight: 800;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .login-link a:hover {
+            color: var(--green);
+            text-decoration: underline;
+        }
+
+        .form-footer {
+            text-align: center;
+            color: #a1aaa1;
+            font-size: 11px;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .page-wrapper {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                min-height: auto;
+                padding: 30px;
+            }
+
+            .welcome-content {
+                margin: 35px 0 20px;
+            }
+
+            .welcome-content h1 {
+                font-size: 34px;
+            }
+
+            .ticket-art {
+                display: none;
+            }
+
+            .welcome-footer {
+                margin-top: 15px;
+            }
+
+            .form-panel {
+                padding: 38px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .page-wrapper {
+                border-radius: 22px;
+            }
+
+            .welcome-panel {
+                padding: 25px 22px;
+            }
+
+            .welcome-content h1 {
+                font-size: 30px;
+            }
+
+            .form-panel {
+                padding: 32px 22px;
+            }
+
+            .form-heading h2 {
+                font-size: 27px;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-wrapper">
+
+        <!-- LEFT WELCOME SECTION -->
+
+        <section class="welcome-panel">
+
+            <div class="brand">
+                <div class="brand-icon">Q</div>
+
+                <h2>Queue<span>Flow</span></h2>
+            </div>
+
+            <div class="welcome-content">
+
+                <p class="welcome-label">Welcome to QueueFlow</p>
+
+                <h1>
+                    Less waiting.<br>
+                    <span>More living.</span>
+                </h1>
+
+                <p>
+                    Create your account and make every visit easier.
+                    Book your service, track your queue, and stay
+                    updated without standing in long lines.
+                </p>
+
+            </div>
+
+            <div class="ticket-art">
+
+                <div class="ticket">
+
+                    <div class="ticket-top">
+                        <span>QUEUEFLOW</span>
+                        <small>YOUR TURN</small>
+                    </div>
+
+                    <div class="ticket-number">
+                        A-024
+                    </div>
+
+                    <div class="ticket-line">
+                        Your time matters.<br>
+                        <strong>We'll keep your place.</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="welcome-footer">
+                A smarter way to wait · A simpler way to visit
+            </p>
+
+        </section>
+
+        <!-- RIGHT REGISTRATION FORM -->
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <p class="eyebrow">Create your account</p>
+
+                <h2>Get started</h2>
+
+                <p>
+                    Enter your details below to create your
+                    QueueFlow customer account.
+                </p>
+
+            </div>
+
+            <form action="/register" method="POST">
+
+                <div class="form-group">
+
+                    <label for="full_name">Full Name</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <p class="password-note">
+                        Password must contain at least 8 characters.
+                    </p>
+
+                </div>
+
+                <button type="submit">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
+
+            <p class="form-footer">
+                QueueFlow · Your queue, made simple
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

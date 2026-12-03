@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Staff Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e5e8df;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: var(--text);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 920px;
+            min-height: 540px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(25, 61, 44, 0.12);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        /* LEFT PANEL */
+
+        .welcome-panel {
+            background: linear-gradient(145deg, #103b2d, #286b53);
+            color: white;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            right: -120px;
+            top: -100px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(245, 201, 106, 0.08);
+            left: -100px;
+            bottom: -100px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .brand h1 {
+            font-size: 24px;
+            letter-spacing: -0.7px;
+        }
+
+        .brand h1 span {
+            color: var(--coral);
+        }
+
+        .brand p {
+            color: #c3d9cc;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            margin: 45px 0;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            background: rgba(255, 255, 255, 0.13);
+            color: #d5f2e4;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h2 {
+            font-size: 35px;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-content h2 span {
+            color: var(--yellow);
+        }
+
+        .welcome-content p {
+            color: #d1e4da;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+            color: #c3d9cc;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .welcome-footer strong {
+            color: var(--yellow);
+        }
+
+        /* RIGHT PANEL */
+
+        .form-panel {
+            padding: 50px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .small-tag {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+        }
+
+        .form-heading h2 {
+            color: var(--green-dark);
+            font-size: 29px;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ERROR MESSAGE */
+
+        .error {
+            background: #fff0ed;
+            color: #bd4c37;
+            border: 1px solid #ffd5cc;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fbfcf9;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #a1aaa3;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(33, 133, 104, 0.09);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s ease;
+            margin-top: 5px;
+        }
+
+        .login-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(23, 77, 59, 0.18);
+        }
+
+        /* LINKS */
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            line-height: 2.2;
+            color: var(--muted);
+        }
+
+        .links a {
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .links a:hover {
+            color: var(--coral);
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 25px;
+            color: #929d94;
+            font-size: 11px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                border-radius: 22px;
+            }
+
+            .welcome-panel {
+                padding: 28px;
+            }
+
+            .welcome-content {
+                margin: 35px 0 25px;
+            }
+
+            .welcome-content h2 {
+                font-size: 29px;
+            }
+
+            .welcome-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px 28px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- WELCOME PANEL -->
+
+        <section class="welcome-panel">
+
+            <div class="brand">
+
+                <div class="brand-icon">Q</div>
+
+                <div>
+                    <h1>Queue<span>Flow</span></h1>
+                    <p>Smart Queue Management</p>
+                </div>
+
+            </div>
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    STAFF WORKSPACE
+                </div>
+
+                <h2>
+                    Every smooth queue<br>
+                    starts with <span>you.</span>
+                </h2>
+
+                <p>
+                    Welcome to your staff workspace.
+                    Manage customer tokens, serve people efficiently,
+                    and help create a better experience at every visit.
+                </p>
+
+            </div>
+
+            <div class="welcome-footer">
+                Making customer service simpler, one token at a time.
+                <br>
+                <strong>QueueFlow</strong> · Staff Portal
+            </div>
+
+        </section>
+
+        <!-- LOGIN FORM -->
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <p class="small-tag">
+                    STAFF ACCESS
+                </p>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Sign in using your staff account credentials
+                    to continue to your dashboard.
+                </p>
+
+            </div>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form action="/staff-login" method="POST">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your staff email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="login-button">
+                    Sign In to Staff Portal →
+                </button>
+
+            </form>
+
+            <div class="links">
+
+                <a href="/login">Customer Login</a>
+
+                <br>
+
+                <a href="/">← Back to Home</a>
+
+            </div>
+
+            <div class="secure-note">
+                🔒 Secure staff access
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

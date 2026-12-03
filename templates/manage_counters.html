@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Manage Counters</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #183d32;
+            --green-light: #285b49;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f0785b;
+            --yellow: #f3c969;
+            --text: #263c32;
+            --muted: #78857c;
+            --border: #e7e8df;
+            --red: #c94f45;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green);
+            color: var(--yellow);
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--green);
+            background: white;
+            border: 1px solid var(--border);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--green);
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            background: var(--yellow);
+            opacity: 0.12;
+            border-radius: 50%;
+            right: -55px;
+            top: -80px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--yellow);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            color: #d7e4dc;
+            line-height: 1.7;
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 15px 18px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #e6f4e9;
+            color: #287342;
+            border: 1px solid #c5e7ce;
+        }
+
+        .error {
+            background: #fff0ed;
+            color: #b44238;
+            border: 1px solid #f2c7c0;
+        }
+
+        /* ADD COUNTER FORM */
+
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(35, 59, 45, 0.04);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #fff1e9;
+            color: var(--coral);
+            border-radius: 14px;
+            font-size: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 9px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dfe4dc;
+            border-radius: 11px;
+            background: #fcfcfa;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 3px rgba(40, 91, 73, 0.1);
+            background: white;
+        }
+
+        .primary-btn {
+            width: 100%;
+            border: none;
+            padding: 14px 18px;
+            background: var(--coral);
+            color: white;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #df6549;
+            transform: translateY(-2px);
+        }
+
+        /* COUNTERS TABLE */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .counter-count {
+            background: #fff3d5;
+            color: #88651e;
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead {
+            background: var(--green);
+            color: white;
+        }
+
+        th {
+            padding: 16px 14px;
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #edf0e9;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #fbfaf5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .id-badge {
+            display: inline-block;
+            background: #f0f2eb;
+            color: var(--green);
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .counter-name {
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .branch-name {
+            color: #68766c;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #e5f4e9;
+            color: #287342;
+        }
+
+        .inactive {
+            background: #fff0ed;
+            color: #b44238;
+        }
+
+        /* ACTION FORMS */
+
+        .action-cell {
+            min-width: 270px;
+        }
+
+        .edit-form {
+            background: #f8f8f3;
+            padding: 13px;
+            border-radius: 12px;
+            border: 1px solid #eceee5;
+            margin-bottom: 10px;
+        }
+
+        .edit-form input,
+        .edit-form select {
+            margin-bottom: 9px;
+            padding: 10px;
+            font-size: 12px;
+            background: white;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .edit-btn {
+            background: var(--yellow);
+            color: #604b1d;
+        }
+
+        .edit-btn:hover {
+            background: #e8b94f;
+        }
+
+        .toggle-btn {
+            background: #fff0ed;
+            color: #b44238;
+            margin-bottom: 8px;
+        }
+
+        .toggle-btn:hover {
+            background: #f9d9d3;
+        }
+
+        .activate-btn {
+            background: #e5f4e9;
+            color: #287342;
+            margin-bottom: 8px;
+        }
+
+        .activate-btn:hover {
+            background: #ccebd5;
+        }
+
+        .delete-btn {
+            background: var(--green);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #102d24;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px !important;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid .form-group:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 25px 22px;
+                border-radius: 20px;
+            }
+
+            .section-card {
+                padding: 20px 15px;
+                border-radius: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid .form-group:last-child {
+                grid-column: auto;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-heading h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+
+            <div>
+                <div class="brand-name">QueueFlow</div>
+                <div class="brand-subtitle">Smart Queue Management</div>
+            </div>
+        </div>
+
+        <a href="/admin-dashboard" class="back-btn">
+            ← Admin Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="hero-label">ADMIN CONTROL CENTER</span>
+
+        <h1>Manage Your Counters</h1>
+
+        <p>
+            Organize service counters across your branches.
+            Create new counters, update counter details, and
+            control their availability from one simple dashboard.
+        </p>
+
+    </section>
+
+
+    <!-- MESSAGES -->
+
+    {% if success %}
+        <p class="message success">✓ {{ success }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="message error">⚠ {{ error }}</p>
+    {% endif %}
+
+
+    <!-- ADD COUNTER -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+
+            <div class="section-icon">＋</div>
+
+            <div>
+                <h2>Add New Counter</h2>
+                <p>Create a service counter and assign it to a branch.</p>
+            </div>
+
+        </div>
+
+        <form action="/add-counter" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="counter_name">Counter Name</label>
+
+                    <input
+                        type="text"
+                        id="counter_name"
+                        name="counter_name"
+                        placeholder="e.g. Customer Support"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="counter_number">Counter Number</label>
+
+                    <input
+                        type="number"
+                        id="counter_number"
+                        name="counter_number"
+                        placeholder="e.g. 1"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="branch_id">Assign Branch</label>
+
+                    <select id="branch_id" name="branch_id" required>
+
+                        <option value="">Select Branch</option>
+
+                        {% for branch in branches %}
+
+                            <option value="{{ branch.id }}">
+                                {{ branch.branch_name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="primary-btn">
+                        + Create Counter
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- ALL COUNTERS -->
+
+    <section class="section-card">
+
+        <div class="table-heading">
+
+            <div class="section-heading" style="margin-bottom: 0;">
+
+                <div class="section-icon">▦</div>
+
+                <div>
+                    <h2>All Counters</h2>
+                    <p>View and update your existing service counters.</p>
+                </div>
+
+            </div>
+
+            <span class="counter-count">
+                Counter Management
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Counter Name</th>
+                        <th>Number</th>
+                        <th>Branch</th>
+                        <th>Status</th>
+                        <th>Manage Counter</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for counter in counters %}
+
+                    <tr>
+
+                        <td>
+                            <span class="id-badge">
+                                #{{ counter.id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="counter-name">
+                                {{ counter.counter_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ counter.counter_number }}
+                        </td>
+
+                        <td>
+                            <span class="branch-name">
+                                {{ counter.branch.branch_name }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if counter.is_active %}
+
+                                <span class="status active">
+                                    ● Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status inactive">
+                                    ● Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="action-cell">
+
+                            <!-- EDIT COUNTER -->
+
+                            <form
+                                action="/edit-counter/{{ counter.id }}"
+                                method="POST"
+                                class="edit-form"
+                            >
+
+                                <input
+                                    type="text"
+                                    name="counter_name"
+                                    value="{{ counter.counter_name }}"
+                                    placeholder="Counter Name"
+                                    required
+                                >
+
+                                <input
+                                    type="number"
+                                    name="counter_number"
+                                    value="{{ counter.counter_number }}"
+                                    min="1"
+                                    required
+                                >
+
+                                <select name="branch_id" required>
+
+                                    {% for branch in branches %}
+
+                                        <option
+                                            value="{{ branch.id }}"
+                                            {% if branch.id == counter.branch_id %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{ branch.branch_name }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit" class="action-btn edit-btn">
+                                    Save Changes
+                                </button>
+
+                            </form>
+
+
+                            <!-- ACTIVATE / DEACTIVATE -->
+
+                            <form
+                                action="/toggle-counter/{{ counter.id }}"
+                                method="POST"
+                            >
+
+                                {% if counter.is_active %}
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn toggle-btn"
+                                    >
+                                        Deactivate Counter
+                                    </button>
+
+                                {% else %}
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn activate-btn"
+                                    >
+                                        Activate Counter
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+
+                            <!-- DELETE COUNTER -->
+
+                            <form
+                                action="/delete-counter/{{ counter.id }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this counter?');"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="action-btn delete-btn"
+                                >
+                                    Delete Counter
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No counters available yet. Create your first counter above.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        QueueFlow · Making every queue a better experience
+    </footer>
+
+</div>
+
+</body>
+</html>

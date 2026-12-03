@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | My Tokens</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e8e9df;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green-dark);
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        header h1 {
+            font-size: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: var(--yellow);
+        }
+
+        .navigation {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            color: #e6eee8;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.2s ease;
+        }
+
+        .navigation a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .navigation a.active {
+            background: var(--yellow);
+            color: var(--green-dark);
+            font-weight: bold;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 45px 24px 70px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .eyebrow {
+            color: #b66b4e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--green-dark);
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 620px;
+        }
+
+        .heading-art {
+            width: 105px;
+            height: 105px;
+            border-radius: 32px;
+            background: #f3dfbd;
+            display: grid;
+            place-items: center;
+            font-size: 48px;
+            transform: rotate(5deg);
+            flex-shrink: 0;
+        }
+
+        /* TOKEN GRID */
+
+        .token-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .token-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(35, 61, 46, 0.045);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: fadeUp 0.55s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .token-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--yellow);
+        }
+
+        .token-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(35, 61, 46, 0.09);
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .token-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .token-number {
+            color: var(--green);
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .waiting {
+            background: #fff0cf;
+            color: #92600b;
+        }
+
+        .serving {
+            background: #dff2e8;
+            color: #176444;
+        }
+
+        .completed {
+            background: #e8eee9;
+            color: #53685a;
+        }
+
+        .skipped {
+            background: #ffe5df;
+            color: #b34c3a;
+        }
+
+        /* TOKEN DETAILS */
+
+        .details {
+            border-top: 1px solid #f0f0e9;
+            padding-top: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #f4f3e9;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .detail-text {
+            min-width: 0;
+            padding-top: 2px;
+        }
+
+        .detail-text small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .detail-text strong {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* TRACK BUTTON */
+
+        .track-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px 18px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.25s ease;
+        }
+
+        .track-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .track-button span {
+            font-size: 19px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 55px 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(35, 61, 46, 0.04);
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .empty-art {
+            width: 95px;
+            height: 95px;
+            border-radius: 30px;
+            background: #f9e8d8;
+            display: grid;
+            place-items: center;
+            font-size: 43px;
+            margin: 0 auto 25px;
+        }
+
+        .empty h3 {
+            color: var(--green-dark);
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .book-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            background: var(--coral);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.25s ease;
+        }
+
+        .book-button:hover {
+            background: #df6b54;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #9aa49b;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .token-list {
+                grid-template-columns: 1fr;
+            }
+
+            .heading-art {
+                width: 80px;
+                height: 80px;
+                font-size: 37px;
+                border-radius: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .navigation {
+                width: 100%;
+                gap: 5px;
+            }
+
+            .navigation a {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 32px 16px 50px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .token-card {
+                padding: 22px 18px;
+            }
+
+            .token-number {
+                font-size: 28px;
+            }
+
+            .heading-art {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <h1>Queue<span>Flow</span></h1>
+        </div>
+
+        <nav class="navigation">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/book-token">Book Token</a>
+            <a href="/my-tokens" class="active">My Tokens</a>
+            <a href="/display-board">Display Board</a>
+            <a href="/logout">Logout</a>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">Your queue, your time</p>
+
+                <h2>My Tokens</h2>
+
+                <p class="subtitle">
+                    All your bookings in one place. Check your token status
+                    and follow your queue progress without the waiting-room guesswork.
+                </p>
+            </div>
+
+            <div class="heading-art">🎟️</div>
+
+        </div>
+
+        {% if tokens %}
+
+            <div class="token-list">
+
+                {% for token in tokens %}
+
+                    <div class="token-card">
+
+                        <div class="token-header">
+
+                            <div>
+                                <div class="token-label">Your token</div>
+
+                                <div class="token-number">
+                                    #{{ token.token_number }}
+                                </div>
+                            </div>
+
+                            <div class="status
+                                {% if token.status == 'WAITING' %}
+                                    waiting
+                                {% elif token.status == 'SERVING' %}
+                                    serving
+                                {% elif token.status == 'COMPLETED' %}
+                                    completed
+                                {% elif token.status == 'SKIPPED' %}
+                                    skipped
+                                {% endif %}">
+
+                                {{ token.status }}
+
+                            </div>
+
+                        </div>
+
+                        <div class="details">
+
+                            <div class="detail-row">
+                                <div class="detail-icon">📍</div>
+
+                                <div class="detail-text">
+                                    <small>Branch</small>
+                                    <strong>{{ token.branch.branch_name }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="detail-row">
+                                <div class="detail-icon">🛎️</div>
+
+                                <div class="detail-text">
+                                    <small>Service</small>
+                                    <strong>{{ token.service.service_name }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="detail-row">
+                                <div class="detail-icon">📅</div>
+
+                                <div class="detail-text">
+                                    <small>Booking Date</small>
+                                    <strong>{{ token.created_at }}</strong>
+                                </div>
+                            </div>
+
+                            <a href="/track-queue/{{ token.id }}"
+                               class="track-button">
+
+                                Track Queue
+                                <span>→</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-art">🎫</div>
+
+                <h3>No Tokens Yet</h3>
+
+                <p>
+                    Your next visit starts here.<br>
+                    Book a token and enjoy a smoother, more organized queue experience.
+                </p>
+
+                <a href="/book-token" class="book-button">
+                    Book Your First Token
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        QueueFlow · A smarter way to wait
+    </footer>
+
+</body>
+
+</html>

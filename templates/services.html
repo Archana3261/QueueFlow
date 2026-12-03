@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow | Select Service</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --green-light: #e4f1e9;
+            --cream: #f8f5ed;
+            --white: #ffffff;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+            --border: #e5e8df;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green-dark);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand h1 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h1 span {
+            color: var(--coral);
+        }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .header-link:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 38px 22px 50px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            transition: 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: var(--coral);
+            transform: translateX(-3px);
+        }
+
+        /* BRANCH CARD */
+
+        .branch-details {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 38px;
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--coral);
+            box-shadow: 0 10px 30px rgba(35, 61, 46, 0.06);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .branch-details.bank-details {
+            border-left-color: #6ca987;
+        }
+
+        .branch-details::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #f7f3e6;
+            border-radius: 50%;
+            right: -55px;
+            top: -65px;
+            pointer-events: none;
+        }
+
+        .branch-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+        }
+
+        .hospital-badge {
+            background: #fff0df;
+            color: #a85c37;
+        }
+
+        .bank-badge {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .branch-details h2 {
+            color: var(--green-dark);
+            font-size: 29px;
+            letter-spacing: -0.8px;
+            margin: 18px 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .branch-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .meta-item {
+            background: #faf9f4;
+            border: 1px solid #f0eee5;
+            padding: 14px;
+            border-radius: 13px;
+            min-width: 0;
+        }
+
+        .meta-item small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* SECTION HEADING */
+
+        .page-heading {
+            margin-bottom: 25px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .eyebrow {
+            color: #b66b4e;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h2 {
+            color: var(--green-dark);
+            font-size: clamp(25px, 4vw, 32px);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* SERVICE CARDS */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 27px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 7px 22px rgba(35, 61, 46, 0.045);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(35, 61, 46, 0.09);
+        }
+
+        .service-icon {
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            background: #f8edda;
+            border-radius: 15px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .bank-service .service-icon {
+            background: var(--green-light);
+        }
+
+        .service-card h3 {
+            color: var(--green-dark);
+            font-size: 20px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .time {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            background: #f5f4ec;
+            color: var(--green);
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
+
+        .book-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .book-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(23, 77, 59, 0.15);
+        }
+
+        .bank-button {
+            background: #4d946d;
+        }
+
+        .bank-button:hover {
+            background: #367953;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            padding: 45px 25px;
+            border-radius: 22px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            background: #f7edda;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 29px;
+            margin: 0 auto 18px;
+        }
+
+        .empty h3 {
+            color: var(--green-dark);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #9aa49b;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            header {
+                padding: 17px 22px;
+            }
+
+            .container {
+                padding: 25px 17px 40px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .branch-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .branch-details {
+                padding: 23px;
+            }
+
+            .branch-details h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .brand h1 {
+                font-size: 21px;
+            }
+
+            .header-link {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .service-card {
+                padding: 22px;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <h1>Queue<span>Flow</span></h1>
+        </div>
+
+        <a href="/dashboard" class="header-link">
+            Customer Dashboard →
+        </a>
+
+    </header>
+
+    <main class="container">
+
+        <a href="/book-token" class="back-button">
+            ← Back to Branches
+        </a>
+
+        <!-- SELECTED BRANCH -->
+
+        <section class="branch-details
+            {% if branch.branch_type == 'Bank' %}bank-details{% endif %}">
+
+            <div class="branch-top">
+
+                {% if branch.branch_type == "Bank" %}
+
+                    <span class="badge bank-badge">
+                        🏦 BANKING SERVICES
+                    </span>
+
+                {% else %}
+
+                    <span class="badge hospital-badge">
+                        🏥 HOSPITAL SERVICES
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <h2>{{ branch.branch_name }}</h2>
+
+            <div class="branch-meta">
+
+                <div class="meta-item">
+                    <small>📍 Address</small>
+                    <strong>{{ branch.address }}</strong>
+                </div>
+
+                <div class="meta-item">
+                    <small>🏙️ City</small>
+                    <strong>{{ branch.city }}</strong>
+                </div>
+
+                <div class="meta-item">
+                    <small>📞 Contact</small>
+                    <strong>{{ branch.phone or "Not available" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICE LIST -->
+
+        <section class="page-heading">
+
+            <p class="eyebrow">Available at this branch</p>
+
+            {% if branch.branch_type == "Bank" %}
+
+                <h2>Choose Your Banking Service</h2>
+
+                <p>
+                    Select the banking service you need and reserve your place in line.
+                </p>
+
+            {% else %}
+
+                <h2>Choose Your Medical Service</h2>
+
+                <p>
+                    Select a medical service and reserve your hospital queue token.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        {% if services %}
+
+            <div class="service-grid">
+
+                {% for service in services %}
+
+                    <article class="service-card
+                        {% if branch.branch_type == 'Bank' %}bank-service{% endif %}">
+
+                        {% if branch.branch_type == "Bank" %}
+
+                            <div class="service-icon">💳</div>
+
+                        {% else %}
+
+                            <div class="service-icon">🩺</div>
+
+                        {% endif %}
+
+                        <h3>{{ service.service_name }}</h3>
+
+                        <p>
+                            {{ service.description or "Service available at this branch." }}
+                        </p>
+
+                        <span class="time">
+                            ⏱ Average service time:
+                            {{ service.average_service_time }} min
+                        </span>
+
+                        <form action="/book-token" method="POST">
+
+                            <input
+                                type="hidden"
+                                name="service_id"
+                                value="{{ service.id }}"
+                            >
+
+                            {% if branch.branch_type == "Bank" %}
+
+                                <button
+                                    type="submit"
+                                    class="book-button bank-button"
+                                >
+                                    Book Banking Token →
+                                </button>
+
+                            {% else %}
+
+                                <button
+                                    type="submit"
+                                    class="book-button"
+                                >
+                                    Book Hospital Token →
+                                </button>
+
+                            {% endif %}
+
+                        </form>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">🔎</div>
+
+                <h3>No Services Available</h3>
+
+                <p>
+                    There are currently no active services at this branch.
+                    Please select another branch or contact the administrator.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        QueueFlow · Hospital & Banking Queue Management System
+    </footer>
+
+</body>
+</html>

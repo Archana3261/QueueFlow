@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #174d3b;
+            --green-dark: #103b2d;
+            --cream: #f8f5ed;
+            --coral: #f27b63;
+            --yellow: #f5c96a;
+            --text: #263b32;
+            --muted: #78877e;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(245, 201, 106, 0.08);
+            top: -170px;
+            right: -100px;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(242, 123, 99, 0.08);
+            bottom: -150px;
+            left: -100px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--cream);
+            padding: 42px;
+            border-radius: 26px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: var(--yellow);
+            color: var(--green-dark);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: var(--green-dark);
+            font-size: 29px;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            color: var(--green);
+        }
+
+        .admin-label {
+            display: inline-block;
+            background: #e4f1e9;
+            color: var(--green);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h2 {
+            color: var(--green-dark);
+            font-size: 28px;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dedfd5;
+            background: white;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        input::placeholder {
+            color: #a3aaa2;
+        }
+
+        input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 4px rgba(23, 77, 59, 0.09);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(23, 77, 59, 0.18);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #b34c3a;
+            background: #ffe5df;
+            border: 1px solid #f7c9bf;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e5db;
+        }
+
+        .links a {
+            color: var(--green);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .links a:hover {
+            color: var(--coral);
+        }
+
+        .security-note {
+            text-align: center;
+            color: #9aa49b;
+            font-size: 11px;
+            margin-top: 22px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 16px;
+            }
+
+            .login-container {
+                padding: 30px 23px;
+                border-radius: 22px;
+            }
+
+            .heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <h1>Queue<span>Flow</span></h1>
+        </div>
+
+        <div class="heading">
+
+            <div class="admin-label">Administrator Portal</div>
+
+            <h2>Welcome back!</h2>
+
+            <p class="subtitle">
+                Sign in to manage branches, staff,<br>
+                services and queue operations.
+            </p>
+
+        </div>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form action="/admin-login" method="POST">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Admin Login →
+            </button>
+
+        </form>
+
+        <div class="links">
+            <a href="/">← Back to Home</a>
+        </div>
+
+        <p class="security-note">
+            QueueFlow · Administrator access
+        </p>
+
+    </div>
+
+</body>
+
+</html>

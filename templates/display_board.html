@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Display Board</title>
+
+    <!-- Refresh every 10 seconds and retain selected branch -->
+    <meta http-equiv="refresh" content="10">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #173f35;
+            --green-light: #245b4b;
+            --cream: #faf7ef;
+            --white: #ffffff;
+            --coral: #ef765f;
+            --yellow: #f4c95d;
+            --text: #263b33;
+            --muted: #78857e;
+            --border: #e8e6dc;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 28px 20px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            top: -130px;
+            left: -70px;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -200px;
+            right: -80px;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .brand span {
+            color: var(--yellow);
+        }
+
+        header p {
+            color: #d3e1d9;
+            font-size: 14px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #e8f0eb;
+            background: rgba(255,255,255,0.09);
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: 0.25s ease;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            background: var(--yellow);
+            color: var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px 35px;
+        }
+
+        .page-intro {
+            margin-bottom: 25px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .eyebrow {
+            color: #b96b48;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .page-intro h2 {
+            font-size: 30px;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .page-intro p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* COMMON CARD */
+
+        .card {
+            background: var(--white);
+            padding: 27px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(31, 57, 45, 0.045);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .heading-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: #f8edcf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .section-heading h2 {
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* BRANCH SELECTOR */
+
+        .branch-form {
+            display: flex;
+            gap: 14px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .branch-field {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dcded5;
+            border-radius: 12px;
+            background: #fffefb;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        select:focus {
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 3px rgba(36, 91, 75, 0.1);
+        }
+
+        button {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(23, 63, 53, 0.15);
+        }
+
+        /* BRANCH DETAILS */
+
+        .branch-details {
+            background: #f0f4e9;
+            border: 1px solid #e0e8d8;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.65s ease both;
+        }
+
+        .branch-details::after {
+            content: "📍";
+            position: absolute;
+            right: 25px;
+            top: 20px;
+            font-size: 35px;
+            opacity: 0.45;
+        }
+
+        .branch-details h2 {
+            color: var(--green);
+            font-size: 23px;
+            margin-bottom: 12px;
+            padding-right: 50px;
+        }
+
+        .branch-details p {
+            color: #66776c;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .branch-type {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-top: 14px;
+        }
+
+        .hospital {
+            background: #fce2d9;
+            color: #a94f39;
+        }
+
+        .bank {
+            background: #dcece0;
+            color: #286648;
+        }
+
+        .all-branches {
+            background: #f8edcf;
+            color: #8a6721;
+        }
+
+        /* NOW SERVING */
+
+        .current-section {
+            text-align: center;
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .current-section::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            right: -90px;
+            top: -120px;
+        }
+
+        .current-section .section-heading {
+            justify-content: center;
+            position: relative;
+        }
+
+        .current-section .heading-icon {
+            background: rgba(255,255,255,0.13);
+        }
+
+        .current-section .section-heading h2 {
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .current-section .section-heading p {
+            color: #c9dcd2;
+        }
+
+        .serving-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            position: relative;
+        }
+
+        .current-token {
+            background: #fffdf7;
+            color: var(--green);
+            padding: 25px 20px;
+            border-radius: 17px;
+            border-bottom: 5px solid var(--yellow);
+            animation: tokenIn 0.5s ease both;
+        }
+
+        .serving-label {
+            color: #a06d28;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .current-token h1 {
+            font-size: 55px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 17px;
+        }
+
+        .current-token p {
+            font-size: 13px;
+            color: #65766c;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .current-token strong {
+            color: var(--green);
+        }
+
+        /* WAITING QUEUE */
+
+        .waiting-section h2 {
+            color: var(--green);
+        }
+
+        .queue-count {
+            margin-left: auto;
+            background: #f8edcf;
+            color: #8a6721;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .token-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 15px;
+            border-bottom: 1px solid #efeee7;
+            transition: 0.2s ease;
+        }
+
+        .token-row:last-child {
+            border-bottom: none;
+        }
+
+        .token-row:hover {
+            background: #fbfaf5;
+            border-radius: 12px;
+            padding-left: 20px;
+        }
+
+        .token-number {
+            font-weight: 800;
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        .token-service {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .status {
+            color: #946b20;
+            background: #fff2cf;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        /* EMPTY STATES */
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 15px;
+            line-height: 1.7;
+            background: #fbfaf5;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .refresh-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .refresh-note span {
+            color: #b96b48;
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes tokenIn {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            header {
+                padding: 25px 15px;
+            }
+
+            .brand {
+                font-size: 28px;
+            }
+
+            .navigation {
+                gap: 8px;
+            }
+
+            .navigation a {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 14px 25px;
+            }
+
+            .page-intro h2 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .branch-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .branch-field {
+                width: 100%;
+            }
+
+            .branch-form button {
+                width: 100%;
+            }
+
+            .branch-details {
+                padding: 20px;
+            }
+
+            .branch-details h2 {
+                font-size: 20px;
+            }
+
+            .current-section {
+                padding: 22px 16px;
+            }
+
+            .current-token h1 {
+                font-size: 46px;
+            }
+
+            .token-row {
+                padding: 15px 8px;
+            }
+
+            .token-number {
+                font-size: 18px;
+            }
+
+            .status {
+                padding: 7px 10px;
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Queue<span>Flow</span></div>
+    <p>Hospital & Banking Queue Display System</p>
+
+    <nav class="navigation">
+        <a href="/">Home</a>
+        <a href="/dashboard">Customer Dashboard</a>
+        <a href="/staff-dashboard">Staff Dashboard</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/display-board" class="active">Display Board</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-intro">
+        <div class="eyebrow">Live Queue Updates</div>
+        <h2>Your turn is getting closer.</h2>
+        <p>Check the current service status and see which token is being called next.</p>
+    </div>
+
+    <!-- BRANCH SELECTION -->
+
+    <div class="card">
+
+        <div class="section-heading">
+            <div class="heading-icon">🏢</div>
+            <div>
+                <h2>Select Your Branch</h2>
+                <p>Choose a hospital or bank to view its queue.</p>
+            </div>
+        </div>
+
+        <form action="/display-board" method="GET" class="branch-form">
+
+            <div class="branch-field">
+                <label for="branch_id">Hospital / Bank Branch</label>
+
+                <select name="branch_id" id="branch_id">
+                    <option value="0"
+                        {% if not selected_branch_id %}
+                            selected
+                        {% endif %}
+                    >
+                        All Branches
+                    </option>
+
+                    {% for branch in branches %}
+                        <option
+                            value="{{ branch.id }}"
+                            {% if selected_branch_id == branch.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ branch.branch_name }} - {{ branch.branch_type }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">View Queue →</button>
+
+        </form>
+    </div>
+
+    <!-- SELECTED BRANCH DETAILS -->
+
+    <div class="branch-details">
+
+        {% if selected_branch %}
+
+            <h2>{{ selected_branch.branch_name }}</h2>
+
+            <p>Address: {{ selected_branch.address }}</p>
+            <p>City: {{ selected_branch.city }}</p>
+
+            {% if selected_branch.branch_type == "Bank" %}
+                <span class="branch-type bank">🏦 BANK QUEUE</span>
+            {% else %}
+                <span class="branch-type hospital">🏥 HOSPITAL QUEUE</span>
+            {% endif %}
+
+        {% else %}
+
+            <h2>All Branches</h2>
+
+            <p>Showing active queue tokens from all branches.</p>
+
+            <span class="branch-type all-branches">🌐 ALL QUEUES</span>
+
+        {% endif %}
+
+    </div>
+
+    <!-- CURRENTLY SERVING -->
+
+    <div class="card current-section">
+
+        <div class="section-heading">
+            <div class="heading-icon">📣</div>
+            <div>
+                <h2>NOW SERVING</h2>
+                <p>Customers currently being served</p>
+            </div>
+        </div>
+
+        {% if serving_tokens %}
+
+            <div class="serving-grid">
+
+                {% for token in serving_tokens %}
+
+                    <div class="current-token">
+
+                        <div class="serving-label">NOW CALLING</div>
+
+                        <h1>{{ token.token_number }}</h1>
+
+                        <p>
+                            <strong>Branch:</strong>
+                            {{ token.branch.branch_name }}
+                        </p>
+
+                        <p>
+                            <strong>Service:</strong>
+                            {{ token.service.service_name }}
+                        </p>
+
+                        <p>
+                            <strong>Counter:</strong>
+                            {% if token.counter %}
+                                {{ token.counter.counter_number }}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+                <span class="empty-icon">☕</span>
+                No customers are being served right now.
+                <br>
+                Please wait for the next token to be called.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- WAITING QUEUE -->
+
+    <div class="card waiting-section">
+
+        <div class="section-heading">
+            <div class="heading-icon">🕒</div>
+            <div>
+                <h2>Upcoming Tokens</h2>
+                <p>Customers waiting for their turn.</p>
+            </div>
+
+            {% if waiting_tokens %}
+                <span class="queue-count">
+                    {{ waiting_tokens|length }} waiting
+                </span>
+            {% endif %}
+        </div>
+
+        {% if waiting_tokens %}
+
+            {% for token in waiting_tokens %}
+
+                <div class="token-row">
+
+                    <div>
+                        <span class="token-number">
+                            {{ token.token_number }}
+                        </span>
+
+                        <p class="token-service">
+                            {{ token.service.service_name }}
+                        </p>
+                    </div>
+
+                    <span class="status">WAITING</span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <span class="empty-icon">✨</span>
+                The queue is clear!
+                <br>
+                There are no customers waiting at the moment.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <p class="refresh-note">
+        <span>● Live board</span> — Queue information refreshes automatically every 10 seconds.
+    </p>
+
+</div>
+
+</body>
+</html>
